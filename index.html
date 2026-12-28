@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Al-Ándalus Bubble — Bubble Shooter Educativo de Primaria</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ==================== PANTALLA DE INICIO ==================== -->
+  <section id="startScreen">
+    <div class="andaluz-card">
+      <div class="brand-header">
+        <div style="display:flex;gap:0.35rem;">
+          <button id="helpBtn" class="btn-3d btn-soft icon-pill-btn" title="Cómo jugar y créditos">❓</button>
+          <button id="dyslexiaBtn" class="btn-3d btn-soft icon-pill-btn" title="Modo lectura fácil / Dislexia" style="font-size:0.85rem;font-weight:900;">Aa</button>
+        </div>
+        <div class="brand-title-wrap">
+          <div class="profe-logo-wrap">
+            <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" title="Visitar Instagram @profeperdIA">
+              <img class="profe-logo-img" src="assets/img/logo_profeperdia.jpg" alt="Logo La Profe PerdIA" />
+            </a>
+            <div style="text-align:left;">
+              <div class="brand-badge">🌿 Andalucía · Primaria 1º–6º · @profeperdIA</div>
+              <h1 class="brand-title">Al-Ándalus <span>Bubble</span></h1>
+              <p class="brand-sub">Esferas 3D, cañón andaluz y aprendizaje real</p>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.35rem;">
+          <button id="teacherEditorBtn" class="btn-3d btn-soft icon-pill-btn" title="Editor Docente (CSV/JSON)">✏️</button>
+          <button id="fullscreenStartBtn" class="btn-3d btn-soft icon-pill-btn fs-toggle-btn" title="Pantalla completa (PDI / Móvil)">⛶</button>
+          <button id="startAudioBtn" class="btn-3d btn-soft icon-pill-btn" title="Sonido y música">🔊</button>
+        </div>
+      </div>
+
+      <!-- Paso 1: Elegir Curso -->
+      <div class="step-section">
+        <div class="step-label albero">
+          <span class="step-num">1</span> Elige el curso de Primaria
+        </div>
+        <div id="gradeButtons" class="grades-grid">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+
+      <!-- Paso 2: Elegir Materia -->
+      <div class="step-section">
+        <div class="step-label">
+          <span class="step-num">2</span> Elige la materia
+        </div>
+        <div id="subjectButtons" class="subjects-grid">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+
+      <!-- Paso 3: Elegir Modo de Juego -->
+      <div class="step-section">
+        <div class="step-label terracota">
+          <span class="step-num">3</span> Elige el modo de juego
+        </div>
+        <div id="modeButtons" class="modes-grid">
+          <button data-mode="solo" class="mode-btn btn-3d active-mode">
+            <span class="arcade-ico green">🎯</span>
+            <span class="m-name">Individual</span>
+            <span class="m-desc">Niveles y combos</span>
+          </button>
+          <button data-mode="duo" class="mode-btn btn-3d">
+            <span class="arcade-ico coral">👥</span>
+            <span class="m-name">Dúo PDI</span>
+            <span class="m-desc">Multi-touch 2 tableros</span>
+          </button>
+          <button data-mode="online" class="mode-btn btn-3d">
+            <span class="arcade-ico sky">🌐</span>
+            <span class="m-name">Online Reto</span>
+            <span class="m-desc">Sala, reloj y ranking</span>
+          </button>
+        </div>
+
+        <!-- Panel extra compacto para Online Reto -->
+        <div id="onlineLobbyPanel" class="online-lobby hidden">
+          <div>
+            <div class="lobby-label">Cuenta regresiva</div>
+            <div class="time-opts">
+              <button data-time="60" class="time-opt btn-3d active">60s</button>
+              <button data-time="90" class="time-opt btn-3d">90s</button>
+              <button data-time="120" class="time-opt btn-3d">120s</button>
+            </div>
+          </div>
+          <div>
+            <div class="lobby-label">Código de sala</div>
+            <div class="room-row">
+              <input id="roomCodeInput" class="room-input" type="text" maxlength="6" value="AND3A" aria-label="Código de sala" />
+              <button id="copyRoomLinkBtn" class="btn-3d" title="Copiar enlace de sala" style="padding:0.35rem 0.6rem;border-radius:0.7rem;border-color:#D4A017;">📋</button>
+            </div>
+          </div>
+          <div>
+            <div id="copyRoomFeedback" style="font-size:0.74rem;font-weight:800;color:#007A33;min-height:18px;">Racha ×3 = +5s extra ⏱️</div>
+            <button id="openRankingBtn" class="btn-3d" style="margin-top:0.25rem;padding:0.35rem 0.75rem;border-radius:0.75rem;border-color:#D4A017;font-size:0.78rem;color:#007A33;">🏆 Ver Ranking</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nombre jugador + Botón Jugar + Clase/Ruleta + Pasaporte + Guía -->
+      <div class="player-name-row">
+        <input id="playerNameInput" class="name-input" type="text" maxlength="16" placeholder="Tu nombre o equipo..." value="Explorador/a" aria-label="Nombre del jugador" />
+        <button id="playBtn" class="btn-3d btn-primary play-btn">▶ ¡A jugar!</button>
+        <button id="startGuideBtn" class="btn-3d btn-soft" style="padding:0.72rem 0.85rem;border-radius:1.15rem;font-size:0.84rem;border-color:#007A33;color:#007A33;" title="Activar o desactivar la guía de apuntado">🎯 Guía: SÍ</button>
+        <button id="classModalBtn" class="btn-3d btn-soft" style="padding:0.72rem 0.9rem;border-radius:1.15rem;font-size:0.84rem;border-color:#007A33;color:#007A33;">🎡 Clase y Ruleta</button>
+        <button id="passportBtn" class="btn-3d btn-albero" style="padding:0.72rem 0.9rem;border-radius:1.15rem;font-size:0.84rem;">🗺️ <span id="passportBadgeCount">0/8</span></button>
+      </div>
+      <div id="mathFilterIndicator" class="custom-bank-pill hidden" style="margin-right:0.35rem;">
+        🧮 Cálculo activo: <span id="mathFilterText">Todo</span>
+      </div>
+      <div id="customBankIndicator" class="custom-bank-pill hidden">
+        📚 Banco propio del docente activo (<span id="customBankCount">0</span> preguntas)
+      </div>
+      <div class="credits-footer">
+        <div class="credits-line">
+          ✨ Creado por
+          <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" class="creator-link">
+            profeperdIA by Cris Méndez
+          </a>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" class="social-pill ig" title="Instagram de @profeperdia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span>@profeperdia</span>
+          </a>
+          <a href="https://www.tiktok.com/@profeperdia" target="_blank" rel="noopener noreferrer" class="social-pill tt" title="TikTok de @profeperdia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+            <span>TikTok</span>
+          </a>
+          <a href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer" class="social-pill muelle" title="Instagram oficial del CEIP Muelle del Tinto (Huelva)">
+            <img class="muelle-logo-img" src="assets/img/logo_ceip_muelle.png" alt="Logo CEIP Muelle del Tinto" />
+            <span>CEIP Muelle del Tinto</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personaje animado 5D La Profe PerdIA paseando (sin círculo; bocadillo solo al pinchar) -->
+    <div id="roamingProfe" class="roaming-profe">
+      <div id="roamingBubble" class="roaming-bubble" title="Pincha para otra curiosidad">
+        <span class="roaming-bubble-tag">🔊 Curiosidad de Andalucía · @profeperdIA</span>
+        <span id="roamingText"></span>
+      </div>
+      <div id="roamingSpriteWrap" class="roaming-sprite-wrap" title="¡Pincha en mí para escuchar una curiosidad de Andalucía!">
+        <span class="roaming-drone">🛸</span>
+        <img id="roamingSprite" class="roaming-sprite" src="assets/img/profe_avatar.jpg" alt="La Profe PerdIA animada 5D" />
+        <span class="roaming-shadow"></span>
+        <span class="roaming-nameplate">@profeperdIA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANTALLA JUEGO (INDIVIDUAL / ONLINE RETO) ==================== -->
+  <section id="gameScreen" class="hidden">
+    <header class="andaluz-topbar">
+      <div class="topbar-left">
+        <button id="backMenuBtn" class="btn-3d btn-soft topbar-btn">🏠 Menú</button>
+        <div class="hud-pill">
+          <div class="hud-pill-label" id="hudContextLabel">3º · Mates</div>
+          <div class="hud-pill-val" id="hudLevel">Nivel 1</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="progress-wrap" id="soloProgressWrap">
+          <div class="progress-title" id="hudGoalText">Meta: 0 / 10 aciertos</div>
+          <div class="progress-bar">
+            <div id="hudGoalFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="onlineTimerBox" class="hud-pill albero hidden">
+          <div class="hud-pill-label">Tiempo</div>
+          <div id="hudTimer" class="hud-pill-val">60s</div>
+        </div>
+        <div id="comboBadge" class="combo-badge hidden">Combo ×2</div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="hud-pill">
+          <div class="hud-pill-label">Puntos</div>
+          <div id="hudScore" class="hud-pill-val">0</div>
+        </div>
+        <button id="padToggleBtn" class="btn-3d btn-soft icon-pill-btn" title="Mostrar/ocultar mandos en pantalla">🕹️</button>
+        <button id="guideToggleBtn" class="btn-3d btn-soft icon-pill-btn" title="Guía de apuntado SÍ/NO">🎯</button>
+        <button id="dictationToggleBtn" class="btn-3d btn-soft icon-pill-btn" title="Dictado por voz (Individual y Online)">🗣️</button>
+        <button id="sfxToggleBtn" class="btn-3d btn-soft icon-pill-btn" title="Efectos de sonido">🔊</button>
+        <button id="musicToggleBtn" class="btn-3d btn-soft icon-pill-btn" title="Música guitarra española">🎵</button>
+        <button class="btn-3d btn-soft icon-pill-btn fs-toggle-btn" title="Pantalla completa">⛶</button>
+      </div>
+    </header>
+
+    <main class="game-stage">
+      <!-- Pregunta activa -->
+      <div class="prompt-card">
+        <span id="promptTag" class="prompt-tag">Reto</span>
+        <div id="promptText" class="prompt-text">Cargando pregunta...</div>
+        <div style="display:flex;gap:0.35rem;align-items:center;">
+          <button id="speakPromptBtn" class="btn-3d btn-soft" title="Volver a escuchar la pregunta" style="padding:0.35rem 0.55rem;border-radius:0.8rem;font-size:0.85rem;">🔊</button>
+          <button id="swapBubbleBtn" class="btn-3d swap-btn" title="Cambiar pregunta actual (Tecla C)">🔄 Cambiar</button>
+        </div>
+      </div>
+
+      <!-- Tablero Canvas -->
+      <div class="canvas-shell">
+        <canvas id="gameCanvas"></canvas>
+        <div id="feedbackBanner" class="feedback-banner">¡Genial!</div>
+        <div id="mascotToast" class="mascot-toast">
+          <img id="mascotImg" class="mascot-avatar" src="assets/img/mascot_happy.jpg" alt="Mascota lince andaluz" />
+          <div id="mascotSpeech" class="mascot-bubble">¡Olé, qué puntería!</div>
+        </div>
+      </div>
+
+      <!-- Barra de 3 Comodines Retro Arcade 3D -->
+      <div id="powerupsBar" class="powerups-bar">
+        <button data-power="dart" class="power-btn btn-3d" title="Pincho: explota 1 pompa exacta (Tecla 1)">
+          <span class="arcade-ico sm coral">📌</span>
+          <span>Pincho</span>
+          <span id="pwDartCount" class="pw-count dart">3</span>
+        </button>
+        <button data-power="bomb" class="power-btn btn-3d" title="Bomba: explota la pompa y todas sus vecinas (Tecla 2)">
+          <span class="arcade-ico sm gold">💣</span>
+          <span>Bomba</span>
+          <span id="pwBombCount" class="pw-count bomb">2</span>
+        </button>
+        <button data-power="ray" class="power-btn btn-3d" title="Rayo: limpia una fila entera (Tecla 3)">
+          <span class="arcade-ico sm green">⚡</span>
+          <span>Rayo</span>
+          <span id="pwRayCount" class="pw-count ray">2</span>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== PANTALLA MODO DÚO PDI (MULTI-TOUCH) ==================== -->
+  <section id="duoScreen" class="hidden">
+    <div class="duo-topbar">
+      <button id="duoBackBtn" class="btn-3d btn-soft topbar-btn">🏠 Menú</button>
+      <div class="duo-scores">
+        <span style="color:#7BF0A4;">🟢 <span id="duoTopName1">J1</span>: <span id="duoScore1">0</span></span>
+        <div class="duo-timer-pill">⏱️ <span id="duoTimer">90</span>s</div>
+        <span style="color:#FFB68A;">🟠 <span id="duoTopName2">J2</span>: <span id="duoScore2">0</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.4rem;">
+        <span id="duoMetaBadge" style="font-size:0.75rem;font-weight:800;color:#007A33;background:#DCEFE3;padding:0.25rem 0.6rem;border-radius:0.65rem;">Meta: 12 aciertos</span>
+        <button id="duoGuideBtn" class="btn-3d btn-soft icon-pill-btn" title="Guía de apuntado SÍ/NO">🎯</button>
+        <button id="duoSfxBtn" class="btn-3d btn-soft icon-pill-btn" title="Sonido">🔊</button>
+        <button class="btn-3d btn-soft icon-pill-btn fs-toggle-btn" title="Pantalla completa">⛶</button>
+      </div>
+    </div>
+
+    <div class="duo-boards">
+      <!-- JUGADOR 1 -->
+      <div class="duo-panel p1">
+        <div class="duo-panel-header">
+          <span class="duo-player-tag">🟢 <span id="duoHeaderName1">Jugador 1</span> · <span id="duoHits1">0</span>/12</span>
+          <div class="duo-pw-group">
+            <button data-duo-player="0" data-duo-pw="dart" class="duo-pw-btn btn-3d">📌<span id="d0Dart">3</span></button>
+            <button data-duo-player="0" data-duo-pw="bomb" class="duo-pw-btn btn-3d">💣<span id="d0Bomb">2</span></button>
+            <button data-duo-player="0" data-duo-pw="ray"  class="duo-pw-btn btn-3d">⚡<span id="d0Ray">2</span></button>
+            <button data-duo-swap="0" class="duo-pw-btn btn-3d" title="Cambiar pregunta J1">🔄</button>
+          </div>
+        </div>
+        <div class="duo-prompt-bar">
+          <div id="duoPrompt0" class="duo-prompt-text">...</div>
+        </div>
+        <div class="duo-canvas-wrap">
+          <canvas id="duoCanvas0"></canvas>
+          <div id="duoStatus0" class="feedback-banner"></div>
+          <div id="duoMascot0" class="mascot-toast duo-mascot">
+            <img id="duoMascotImg0" class="mascot-avatar" src="assets/img/mascot_happy.jpg" alt="Mascota J1" />
+            <div id="duoMascotSpeech0" class="mascot-bubble">¡Bien!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUGADOR 2 -->
+      <div class="duo-panel p2">
+        <div class="duo-panel-header">
+          <span class="duo-player-tag">🟠 <span id="duoHeaderName2">Jugador 2</span> · <span id="duoHits2">0</span>/12</span>
+          <div class="duo-pw-group">
+            <button data-duo-player="1" data-duo-pw="dart" class="duo-pw-btn btn-3d">📌<span id="d1Dart">3</span></button>
+            <button data-duo-player="1" data-duo-pw="bomb" class="duo-pw-btn btn-3d">💣<span id="d1Bomb">2</span></button>
+            <button data-duo-player="1" data-duo-pw="ray"  class="duo-pw-btn btn-3d">⚡<span id="d1Ray">2</span></button>
+            <button data-duo-swap="1" class="duo-pw-btn btn-3d" title="Cambiar pregunta J2">🔄</button>
+          </div>
+        </div>
+        <div class="duo-prompt-bar">
+          <div id="duoPrompt1" class="duo-prompt-text">...</div>
+        </div>
+        <div class="duo-canvas-wrap">
+          <canvas id="duoCanvas1"></canvas>
+          <div id="duoStatus1" class="feedback-banner"></div>
+          <div id="duoMascot1" class="mascot-toast duo-mascot">
+            <img id="duoMascotImg1" class="mascot-avatar" src="assets/img/mascot_happy.jpg" alt="Mascota J2" />
+            <div id="duoMascotSpeech1" class="mascot-bubble">¡Bien!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL: FIN DE NIVEL / RETO ==================== -->
+  <div id="endModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="endEmoji" class="modal-emoji">🏆</div>
+      <h2 id="endTitle" class="modal-title">¡Nivel Superado!</h2>
+      <p id="endSubtitle" class="modal-sub">¡Fantástico trabajo en Andalucía!</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Puntos</div>
+          <div id="endScore" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Precisión</div>
+          <div id="endAccuracy" class="stat-val">100%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Mejor Racha</div>
+          <div id="endStreak" class="stat-val">0</div>
+        </div>
+      </div>
+
+      <div id="endReviewBox" class="review-box hidden">
+        <h4>📝 Para repasar</h4>
+        <ul id="endReviewList" class="review-list"></ul>
+      </div>
+
+      <div class="modal-actions">
+        <button id="endPrimaryBtn" class="btn-3d btn-primary">➡ Siguiente nivel</button>
+        <button id="endDiplomaBtn" class="btn-3d btn-albero">🎓 Imprimir Diploma PDF</button>
+        <button id="endEvalBtn" class="btn-3d btn-soft">📊 Ver Evaluación LOMLOE</button>
+        <button id="endRankingBtn" class="btn-3d btn-soft hidden">🏆 Ver Ranking de Sala</button>
+        <button id="endMenuBtn" class="btn-3d btn-soft">🏠 Volver al menú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FIN DÚO PDI ==================== -->
+  <div id="duoWinModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-emoji">🏆</div>
+      <h2 id="duoWinnerTitle" class="modal-title">¡Gana Jugador 1!</h2>
+      <p id="duoWinnerSub" class="modal-sub">Gran duelo en la pizarra digital</p>
+
+      <div class="stats-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="stat-box">
+          <div class="stat-label" style="color:#007A33;">🟢 Jugador 1</div>
+          <div id="duoFinalScore1" class="stat-val">0</div>
+          <div id="duoFinalHits1" style="font-size:0.75rem;color:#52685B;font-weight:700;">0 aciertos</div>
+        </div>
+        <div class="stat-box p2">
+          <div class="stat-label" style="color:#8E4128;">🟠 Jugador 2</div>
+          <div id="duoFinalScore2" class="stat-val">0</div>
+          <div id="duoFinalHits2" style="font-size:0.75rem;color:#52685B;font-weight:700;">0 aciertos</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="duoRematchBtn" class="btn-3d btn-primary">🔄 ¡Revancha!</button>
+        <button id="duoWinMenuBtn" class="btn-3d btn-soft">🏠 Volver al menú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ONLINE RETO ==================== -->
+  <div id="rankingModal" class="modal-backdrop hidden">
+    <div class="modal-card albero-border">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.35rem;">
+        <h2 class="modal-title" style="margin:0;font-size:1.4rem;">🏆 Ranking de Sala</h2>
+        <button id="closeRankingBtn" class="btn-3d btn-soft icon-pill-btn">✕</button>
+      </div>
+      <p id="rankingMeta" class="modal-sub" style="margin-bottom:0.4rem;">Sala AND3A · 3º Primaria</p>
+      <div id="rankingList" class="ranking-list"></div>
+      <div class="modal-actions">
+        <button id="clearRankingBtn" class="btn-3d btn-soft" style="font-size:0.82rem;padding:0.5rem;">🗑️ Borrar ranking de esta sala</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AYUDA / CÓMO JUGAR ==================== -->
+  <div id="helpModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-emoji">🫧</div>
+      <h2 class="modal-title">Cómo jugar</h2>
+      <div style="text-align:left;font-size:0.88rem;line-height:1.45;color:#1E2D24;margin-bottom:1rem;">
+        <p style="margin:0.35rem 0;"><strong>1. Lee el reto</strong> en la barra superior y busca la pompa con la respuesta correcta en el tablero.</p>
+        <p style="margin:0.35rem 0;"><strong>2. Apunta y dispara</strong> arrastrando con el dedo o ratón (¡puedes rebotar en las paredes laterales!).</p>
+        <p style="margin:0.35rem 0;"><strong>3. ¡Combos y avalanchas!</strong> Al acertar, explotan la pompa y sus vecinas del mismo color, y todo lo que quede colgando cae en avalancha para darte puntos extra.</p>
+        <p style="margin:0.35rem 0;"><strong>4. Comodines:</strong> 📌 <em>Pincho</em> (1 pompa), 💣 <em>Bomba</em> (zona) y ⚡ <em>Rayo</em> (fila entera). ¡Cada 5 aciertos seguidos ganas un comodín!</p>
+        <p style="margin:0.35rem 0;"><strong>5. Dúo PDI y Online Reto:</strong> En Dúo pueden jugar dos personas a la vez en pantalla táctil. En Online Reto, usa el mismo código de sala en clase y suma +5s por cada racha ×3.</p>
+        <p style="margin:0.55rem 0 0;font-size:0.75rem;color:#52685B;">🎵 Música: <em>"Sardana"</em> por Kevin MacLeod (incompetech.com) — Licencia Creative Commons BY 4.0.</p>
+        <p style="margin:0.35rem 0 0;font-size:0.78rem;font-weight:800;color:#007A33;">✨ Creado por <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" style="color:#007A33;">profeperdIA by Cris Méndez (@profeperdia)</a></p>
+      </div>
+      <div class="modal-actions">
+        <button id="closeHelpBtn" class="btn-3d btn-primary">¡Entendido!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MODO PROFESOR (CÁLCULO + CSV/JSON) ==================== -->
+  <div id="editorModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:560px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.35rem;">
+        <h2 class="modal-title" style="margin:0;font-size:1.35rem;">✏️ Modo Profesor</h2>
+        <button id="closeEditorBtn" class="btn-3d btn-soft icon-pill-btn">✕</button>
+      </div>
+
+      <!-- Selector de tipos de cálculo para Matemáticas -->
+      <div style="background:#EDF7F1;border:2px solid #CFE3D7;border-radius:1rem;padding:0.65rem 0.75rem;margin-bottom:0.75rem;text-align:left;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+          <strong style="font-size:0.8rem;color:#007A33;">🧮 Tipo de cálculo en Matemáticas</strong>
+          <button id="mathTopicsAllBtn" class="btn-3d btn-soft" style="padding:0.18rem 0.5rem;border-radius:0.6rem;font-size:0.7rem;">✨ Todos</button>
+        </div>
+        <div id="mathTopicsGrid" class="math-topics-grid">
+          <button data-math-topic="suma" class="math-topic-btn btn-3d active">➕ Sumas</button>
+          <button data-math-topic="resta" class="math-topic-btn btn-3d active">➖ Restas</button>
+          <button data-math-topic="mult" class="math-topic-btn btn-3d active">✖️ Tablas/Mult.</button>
+          <button data-math-topic="div" class="math-topic-btn btn-3d active">➗ Divisiones</button>
+          <button data-math-topic="frac" class="math-topic-btn btn-3d active">🍰 Dobles/Fracc.</button>
+          <button data-math-topic="avanzado" class="math-topic-btn btn-3d active">📊 %, x², √</button>
+        </div>
+      </div>
+
+      <p class="modal-sub" style="margin-bottom:0.5rem;font-size:0.8rem;">
+        O pega tus propias preguntas en <strong>CSV</strong> (<code>Pregunta;Correcta;Error1;Error2;Error3;Pista</code>) o <strong>JSON</strong>:
+      </p>
+      <textarea id="editorTextarea" class="editor-textarea" placeholder="¿Capital de Andalucía?;Sevilla;Málaga;Cádiz;Jaén;Sevilla es la capital&#10;7 × 6 = ?;42;36;48;49;7 por 6 son 42&#10;Color azul en inglés;Blue;Red;Green;Yellow;Azul = Blue"></textarea>
+      <div id="editorStatus" style="font-size:0.78rem;font-weight:800;color:#007A33;min-height:20px;margin-top:0.35rem;"></div>
+      <div class="editor-row">
+        <button id="saveCustomBankBtn" class="btn-3d btn-primary" style="padding:0.5rem 1rem;border-radius:0.85rem;font-size:0.85rem;">💾 Guardar y activar</button>
+        <button id="exportCustomBankBtn" class="btn-3d btn-soft" style="padding:0.5rem 0.85rem;border-radius:0.85rem;font-size:0.82rem;">📤 Copiar JSON</button>
+        <button id="clearCustomBankBtn" class="btn-3d btn-soft" style="padding:0.5rem 0.85rem;border-radius:0.85rem;font-size:0.82rem;color:#8E4128;">🗑️ Usar currículo oficial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PASAPORTE ANDALUZ (8 PROVINCIAS) ==================== -->
+  <div id="passportModal" class="modal-backdrop hidden">
+    <div class="modal-card albero-border" style="max-width:540px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.25rem;">
+        <h2 class="modal-title" style="margin:0;font-size:1.4rem;">🗺️ Pasaporte Andaluz</h2>
+        <button id="closePassportBtn" class="btn-3d btn-soft icon-pill-btn">✕</button>
+      </div>
+      <p id="passportSubtitle" class="modal-sub" style="margin-bottom:0.4rem;">Supera niveles para sellar las 8 provincias de Andalucía</p>
+      <div id="passportGrid" class="passport-grid"></div>
+      <div class="modal-actions">
+        <button id="passportDiplomaBtn" class="btn-3d btn-albero">🎓 Imprimir mi Diploma PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MI CLASE, RULETA 3D Y EVALUACIÓN LOMLOE ==================== -->
+  <div id="classModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:600px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;">
+        <h2 class="modal-title" style="margin:0;font-size:1.35rem;">🏫 Clase, Ruleta 3D y LOMLOE</h2>
+        <button id="closeClassBtn" class="btn-3d btn-soft icon-pill-btn">✕</button>
+      </div>
+
+      <div class="class-tabs">
+        <button data-class-tab="roulette" class="class-tab-btn btn-3d active">🎡 Ruleta 3D</button>
+        <button data-class-tab="roster" class="class-tab-btn btn-3d">👥 Mi Clase</button>
+        <button data-class-tab="eval" class="class-tab-btn btn-3d">📊 Evaluación LOMLOE</button>
+      </div>
+
+      <!-- TAB 1: RULETA ALEATORIA 3D -->
+      <div id="tabRoulette" class="roulette-wrap">
+        <canvas id="rouletteCanvas" width="276" height="276" style="max-width:100%;"></canvas>
+        <div id="rouletteResult" class="roulette-result">¡Gira la ruleta para elegir quién sale a jugar!</div>
+        <div class="editor-row" style="width:100%;">
+          <button id="spinSoloBtn" class="btn-3d btn-primary" style="padding:0.55rem 0.9rem;border-radius:0.9rem;font-size:0.84rem;">🎯 Girar (1 alumno)</button>
+          <button id="spinDuoBtn" class="btn-3d btn-albero" style="padding:0.55rem 0.9rem;border-radius:0.9rem;font-size:0.84rem;">👥 Girar pareja (Dúo PDI)</button>
+        </div>
+        <button id="launchFromRouletteBtn" class="btn-3d btn-primary hidden" style="width:100%;padding:0.65rem;border-radius:1rem;font-size:0.95rem;">▶ ¡Salir a jugar ahora!</button>
+      </div>
+
+      <!-- TAB 2: GESTOR DE ALUMNOS DE LA CLASE -->
+      <div id="tabRoster" class="hidden">
+        <div style="display:flex;gap:0.45rem;margin-bottom:0.5rem;">
+          <input id="classNameInput" class="name-input" style="flex:1;width:auto;" placeholder="Nombre de la clase (ej. 3ºA Primaria)" />
+        </div>
+        <textarea id="classStudentsTextarea" class="editor-textarea" placeholder="Escribe un alumno por línea:&#10;Lucía&#10;Mateo&#10;Sofía&#10;Hugo"></textarea>
+        <div id="classSaveStatus" style="font-size:0.78rem;font-weight:800;color:#007A33;min-height:20px;margin-top:0.3rem;"></div>
+        <div class="editor-row">
+          <button id="saveClassBtn" class="btn-3d btn-primary" style="padding:0.55rem 1.1rem;border-radius:0.9rem;font-size:0.86rem;">💾 Guardar lista de clase</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: EVALUACIÓN LOMLOE (PDF, CSV, EMAIL) -->
+      <div id="tabEval" class="hidden">
+        <div id="evalCriterionPreview" style="font-size:0.76rem;font-weight:700;background:#EDF7F1;border:1.5px solid #CFE3D7;border-radius:0.8rem;padding:0.45rem 0.65rem;margin-bottom:0.55rem;text-align:left;">
+          Criterio activo: —
+        </div>
+        <div class="eval-table-wrap">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th>Alumno/a</th>
+                <th>Curso/Mat.</th>
+                <th>Logro</th>
+                <th>LOMLOE</th>
+              </tr>
+            </thead>
+            <tbody id="evalTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:0.4rem;margin-bottom:0.5rem;">
+          <input id="evalEmailInput" class="name-input" type="email" style="flex:1;width:auto;font-size:0.82rem;padding:0.42rem 0.7rem;" placeholder="Email destino (opcional)..." />
+          <button id="sendEvalEmailBtn" class="btn-3d btn-albero" style="padding:0.42rem 0.85rem;border-radius:0.85rem;font-size:0.8rem;">📧 Email</button>
+        </div>
+        <div class="editor-row">
+          <button id="printEvalPdfBtn" class="btn-3d btn-primary" style="padding:0.5rem 0.9rem;border-radius:0.85rem;font-size:0.82rem;">🖨️ Imprimir / PDF</button>
+          <button id="exportEvalCsvBtn" class="btn-3d btn-soft" style="padding:0.5rem 0.85rem;border-radius:0.85rem;font-size:0.82rem;">📄 Exportar CSV</button>
+          <button id="clearEvalBtn" class="btn-3d btn-soft" style="padding:0.5rem 0.75rem;border-radius:0.85rem;font-size:0.78rem;color:#8E4128;">🗑️ Limpiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts modulares (compatibles con file:// y servidor local) -->
+  <script defer src="js/curriculum.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/ranking.js"></script>
+  <script defer src="js/passport.js"></script>
+  <script defer src="js/classroom.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
