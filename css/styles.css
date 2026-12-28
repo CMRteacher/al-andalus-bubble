@@ -1994,3 +1994,35 @@ body.show-pad .control-pad {
   background: #FFFFFF;
   flex-shrink: 0;
 }
+
+/* ==================== SELECTOR DE TIEMPO REGRESIVO (1/2/3 MIN / ILIMITADO) ==================== */
+.global-timer-row {
+  margin-top: 0.52rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.global-timer-label {
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--and-albero-ink);
+}
+
+.global-time-opts {
+  display: inline-flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.global-time-opts .time-opt {
+  flex: none;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.78rem;
+  border-radius: 0.75rem;
+}

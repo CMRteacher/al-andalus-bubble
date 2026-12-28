@@ -231,8 +231,8 @@
         ["Antónimo de SUBIR", "Bajar", ["Saltar", "Correr", "Abrir", "Mirar"], "Antónimo", "Subir ↔ Bajar"],
         ["Antónimo de LIMPIO", "Sucio", ["Claro", "Nuevo", "Dulce", "Seco"], "Antónimo", "Limpio ↔ Sucio"],
         ["Antónimo de DULCE", "Amargo", ["Suave", "Rico", "Rojo", "Tierno"], "Antónimo", "Dulce ↔ Amargo"],
-        ["¿Cuál es un VERBO?", "Correr", ["Mesa", "Azul", "Perro", "Nube"], "Verbo", "Correr es una acción"],
-        ["¿Cuál es un VERBO?", "Escribir", ["Libro", "Verde", "Lápiz", "Silla"], "Verbo", "Escribir es una acción"],
+        ["¿Cuál es un VERBO (deporte)?", "Correr", ["Mesa", "Azul", "Perro", "Nube"], "Verbo", "Correr es una acción"],
+        ["¿Cuál es un VERBO (escuela)?", "Escribir", ["Libro", "Verde", "Lápiz", "Silla"], "Verbo", "Escribir es una acción"],
         ["¿Cuál es un SUSTANTIVO?", "Olivo", ["Cantar", "Verde", "Saltar", "Rápido"], "Sustantivo", "Olivo nombra un árbol"],
         ["¿Cuál es un ADJETIVO?", "Suave", ["Mesa", "Correr", "Gato", "Nube"], "Adjetivo", "Suave dice cómo es algo"],
         ["Femenino de LEÓN", "Leona", ["Leonesa", "Leonita", "Leóna", "Leonae"], "Género", "León → Leona"],
@@ -245,12 +245,12 @@
         ["Signo de exclamación:", "¡!", ["¿?", "...", ";;", "::"], "Puntuación", "¡Qué alegría! usa ¡!"]
       ],
       3: [
-        ["Palabra AGUDA:", "Camión", ["Árbol", "Pájaro", "Mesa", "Lápiz"], "Acentuación", "Camión carga la voz al final"],
-        ["Palabra AGUDA:", "Reloj", ["Música", "Silla", "Césped", "Sábado"], "Acentuación", "Re-LOJ es aguda sin tilde"],
-        ["Palabra ESDRÚJULA:", "Brújula", ["Reloj", "Camino", "Jardín", "Papel"], "Acentuación", "Brú-ju-la: antepenúltima"],
-        ["Palabra ESDRÚJULA:", "Sábado", ["Martes", "Jueves", "Abril", "Verano"], "Acentuación", "Sá-ba-do siempre lleva tilde"],
-        ["Palabra LLANA:", "Árbol", ["Canción", "Música", "Café", "Sábado"], "Acentuación", "Ár-bol: penúltima sílaba"],
-        ["Palabra LLANA:", "Lápiz", ["Sofá", "Pájaro", "Balón", "Médico"], "Acentuación", "Lá-piz es llana acabada en Z"],
+        ["Palabra AGUDA con tilde:", "Camión", ["Árbol", "Pájaro", "Mesa", "Lápiz"], "Acentuación", "Camión carga la voz al final"],
+        ["Palabra AGUDA sin tilde:", "Reloj", ["Música", "Silla", "Césped", "Sábado"], "Acentuación", "Re-LOJ es aguda sin tilde"],
+        ["Palabra ESDRÚJULA (objeto):", "Brújula", ["Reloj", "Camino", "Jardín", "Papel"], "Acentuación", "Brú-ju-la: antepenúltima"],
+        ["Palabra ESDRÚJULA (día):", "Sábado", ["Martes", "Jueves", "Abril", "Verano"], "Acentuación", "Sá-ba-do siempre lleva tilde"],
+        ["Palabra LLANA (planta):", "Árbol", ["Canción", "Música", "Café", "Sábado"], "Acentuación", "Ár-bol: penúltima sílaba"],
+        ["Palabra LLANA (útil escolar):", "Lápiz", ["Sofá", "Pájaro", "Balón", "Médico"], "Acentuación", "Lá-piz es llana acabada en Z"],
         ["¿Cuál es un ADJETIVO?", "Luminoso", ["Correr", "Ventana", "Sevilla", "Cantar"], "Adjetivo", "Luminoso expresa cualidad"],
         ["Pasado de CANTAR:", "Cantó", ["Canta", "Cantará", "Canto", "Cantamos"], "Verbo", "Cantó ocurrió en el pasado"],
         ["Futuro de VIVIR:", "Vivirá", ["Vivió", "Vive", "Vivía", "Vivo"], "Verbo", "Vivirá ocurrirá después"],
@@ -267,13 +267,13 @@
         ["Colectivo de ABEJAS:", "Enjambre", ["Miel", "Panal", "Colmena", "Flor"], "Colectivo", "Enjambre = grupo de abejas"]
       ],
       4: [
-        ["Se escribe con B:", "Amable", ["Amavle", "Serbir", "Bibía", "Lluber"], "Ortografía", "-ble siempre va con B"],
-        ["Se escribe con B:", "Cantaba", ["Cantava", "Nueba", "Biene", "Bolver"], "Ortografía", "Imperfectos en -aba van con B"],
-        ["Se escribe con V:", "Invierno", ["Inbierno", "Bolver", "Biento", "Nuve"], "Ortografía", "Después de N se escribe V"],
-        ["Se escribe con V:", "Octavo", ["Octabo", "Amavle", "Cavaña", "Bolar"], "Ortografía", "Adjetivos en -avo/-eve van con V"],
-        ["Se escribe con H:", "Huevo", ["Ueso", "Uerta", "Ueco", "Uela"], "Ortografía", "Hie-, Hue- siempre llevan H"],
-        ["Se escribe con H:", "Hielo", ["Ielo", "Ueso", "Umar", "Abitar"], "Ortografía", "Empieza por hie- → con H"],
-        ["Se escribe con J:", "Viaje", ["Viage", "Relog", "Mensage", "Garaje"], "Ortografía", "Terminaciones -aje van con J"],
+        ["Se escribe con B (-ble):", "Amable", ["Amavle", "Serbir", "Bibía", "Lluber"], "Ortografía", "-ble siempre va con B"],
+        ["Se escribe con B (pasado):", "Cantaba", ["Cantava", "Nueba", "Biene", "Bolver"], "Ortografía", "Imperfectos en -aba van con B"],
+        ["Se escribe con V (tras N):", "Invierno", ["Inbierno", "Bolver", "Biento", "Nuve"], "Ortografía", "Después de N se escribe V"],
+        ["Se escribe con V (-avo):", "Octavo", ["Octabo", "Amavle", "Cavaña", "Bolar"], "Ortografía", "Adjetivos en -avo/-eve van con V"],
+        ["Se escribe con H (hue-):", "Huevo", ["Ueso", "Uerta", "Ueco", "Uela"], "Ortografía", "Hie-, Hue- siempre llevan H"],
+        ["Se escribe con H (hie-):", "Hielo", ["Ielo", "Ueso", "Umar", "Abitar"], "Ortografía", "Empieza por hie- → con H"],
+        ["Se escribe con J (-aje):", "Viaje", ["Viage", "Relog", "Mensage", "PaisaGe"], "Ortografía", "Terminaciones -aje van con J"],
         ["Se escribe con G:", "Recoger", ["Recojer", "TeGer", "CruGir", "ViaGe"], "Ortografía", "Verbos en -ger van con G"],
         ["Gentilicio de HUELVA:", "Onubense", ["Huelvino", "Huelvés", "Huelvano", "Huelvico"], "Gentilicio", "Huelva → Onubense"],
         ["Gentilicio de CÁDIZ:", "Gaditano", ["Cadiceño", "Cadizano", "Caditense", "Cadicés"], "Gentilicio", "Cádiz → Gaditano/a"],
@@ -281,18 +281,18 @@
         ["Gentilicio de SEVILLA:", "Sevillano", ["Sevillés", "Sevillense", "Sevilleño", "Sevillita"], "Gentilicio", "Sevilla → Sevillano/a"],
         ["Pronombre 1ª persona pl.:", "Nosotros", ["Vosotros", "Ellos", "Tú", "Usted"], "Pronombres", "1ª plural: nosotros/as"],
         ["Pronombre 2ª persona sg.:", "Tú", ["Yo", "Él", "Nosotros", "Ellas"], "Pronombres", "2ª singular: tú"],
-        ["Palabra con HIATO:", "País", ["Tierra", "Ciudad", "Aire", "Fuego"], "Hiato", "Pa-ís separa vocales con tilde"],
-        ["Palabra con HIATO:", "Poeta", ["Cielo", "Agua", "Reina", "Ruido"], "Hiato", "Po-e-ta: dos vocales abiertas"],
+        ["Palabra con HIATO (con tilde):", "País", ["Tierra", "Ciudad", "Aire", "Fuego"], "Hiato", "Pa-ís separa vocales con tilde"],
+        ["Palabra con HIATO (abiertas):", "Poeta", ["Cielo", "Agua", "Reina", "Ruido"], "Hiato", "Po-e-ta: dos vocales abiertas"],
         ["Palabra con DIPTONGO:", "Cielo", ["María", "Poeta", "Baúl", "Río"], "Diptongo", "Cie-lo une i+e en una sílaba"],
-        ["Palabra COMPUESTA:", "Paraguas", ["Aguado", "Lluvioso", "Nublado", "Parada"], "Léxico", "Para + aguas = Paraguas"],
-        ["Palabra COMPUESTA:", "Sacapuntas", ["Puntera", "Afilado", "Lápices", "Sacador"], "Léxico", "Saca + puntas"],
+        ["Palabra COMPUESTA (lluvia):", "Paraguas", ["Aguado", "Lluvioso", "Nublado", "Parada"], "Léxico", "Para + aguas = Paraguas"],
+        ["Palabra COMPUESTA (colegio):", "Sacapuntas", ["Puntera", "Afilado", "Lápices", "Sacador"], "Léxico", "Saca + puntas"],
         ["Sujeto: 'El patio huele a azahar'", "El patio", ["Huele", "A azahar", "Azahar", "Huele a"], "Sintaxis", "¿Quién huele? El patio"]
       ],
       5: [
-        ["¿Cuál es una PREPOSICIÓN?", "Desde", ["Pero", "Aunque", "Muy", "Rápido"], "Preposición", "A, ante, bajo, con, de, desde..."],
-        ["¿Cuál es una PREPOSICIÓN?", "Hacia", ["Porque", "Sino", "Siempre", "Allí"], "Preposición", "Hacia indica dirección"],
-        ["¿Cuál es una CONJUNCIÓN?", "Aunque", ["Sobre", "Hacia", "Entre", "Según"], "Conjunción", "Aunque une oraciones"],
-        ["¿Cuál es una CONJUNCIÓN?", "Sin embargo", ["Bajo", "Contra", "Hasta", "Mediante"], "Conjunción", "Conector adversativo"],
+        ["PREPOSICIÓN de origen:", "Desde", ["Pero", "Aunque", "Muy", "Rápido"], "Preposición", "A, ante, bajo, con, de, desde..."],
+        ["PREPOSICIÓN de dirección:", "Hacia", ["Porque", "Sino", "Siempre", "Allí"], "Preposición", "Hacia indica dirección"],
+        ["CONJUNCIÓN concesiva:", "Aunque", ["Sobre", "Hacia", "Entre", "Según"], "Conjunción", "Aunque une oraciones"],
+        ["CONECTOR adversativo:", "Sin embargo", ["Bajo", "Contra", "Hasta", "Mediante"], "Conjunción", "Equivale a 'pero'"],
         ["Tilde: '___ eres genial'", "Tú", ["Tu", "Te", "Mi", "El"], "Tilde", "Tú (pronombre) lleva tilde"],
         ["Tilde: 'Quiero ___ de menta'", "Té", ["Te", "De", "Se", "Mas"], "Tilde", "Té (infusión) lleva tilde"],
         ["Tilde: '___ que lo sabes'", "Sé", ["Se", "Si", "De", "Mi"], "Tilde", "Sé (verbo saber) lleva tilde"],
@@ -620,31 +620,55 @@
     return out;
   }
 
-  /* ---------- Constructor de mazo infinito de preguntas ---------- */
+  /* ---------- Constructor de mazo infinito SIN REPETICIONES ---------- */
   function createQuestionDeck(grade, subject, seed, customQuestions, mathTopics) {
     const rng = createRng(seed || `${grade}-${subject}-${Date.now()}`);
     const useCustom = Array.isArray(customQuestions) && customQuestions.length >= 3;
     let pool = [];
     let idx = 0;
+    const recentPrompts = [];
+    const usedMathPrompts = new Set();
+
+    function cleanItem(q) {
+      const ans = String(q.answer);
+      const ansLower = ans.trim().toLowerCase();
+      const dist = (q.distractors || []).map(String).filter(d => d.trim().toLowerCase() !== ansLower);
+      const uniqueDist = Array.from(new Set(dist));
+      while (uniqueDist.length < 3) uniqueDist.push(`${ans}?`);
+      return {
+        prompt: String(q.prompt),
+        answer: ans,
+        distractors: uniqueDist,
+        tag: q.tag || "Reto",
+        tip: q.tip || `${q.prompt} → ${ans}`
+      };
+    }
 
     function refillBank() {
-      if (useCustom) {
-        pool = shuffle(rng, customQuestions).map(item => ({
-          prompt: item.prompt,
-          answer: item.answer,
-          distractors: (item.distractors && item.distractors.length ? item.distractors : ["?", "No", "Otro"]).slice(),
-          tag: item.tag || "Profe",
-          tip: item.tip || `${item.prompt} → ${item.answer}`
-        }));
-      } else {
-        const bank = (BANKS[subject] && BANKS[subject][grade]) || BANKS.lengua[3];
-        pool = shuffle(rng, bank).map(item => ({
-          prompt: item[0],
-          answer: item[1],
-          distractors: item[2].slice(),
-          tag: item[3] || "Reto",
-          tip: item[4] || `${item[0]} → ${item[1]}`
-        }));
+      const rawList = useCustom
+        ? customQuestions
+        : ((BANKS[subject] && BANKS[subject][grade]) || BANKS.lengua[3]).map(item => ({
+            prompt: item[0], answer: item[1], distractors: item[2], tag: item[3] || "Reto", tip: item[4] || `${item[0]} → ${item[1]}`
+          }));
+
+      // Deduplica por enunciado para asegurar variedad real
+      const seen = new Set();
+      const unique = [];
+      for (let i = 0; i < rawList.length; i++) {
+        const key = String(rawList[i].prompt || "").trim().toLowerCase();
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        unique.push(cleanItem(rawList[i]));
+      }
+
+      pool = shuffle(rng, unique);
+      // Evita que la primera pregunta del nuevo ciclo coincida con las últimas 5
+      if (pool.length > 5 && recentPrompts.length) {
+        let guard = 0;
+        while (recentPrompts.includes(pool[0].prompt.toLowerCase()) && guard < pool.length) {
+          pool.push(pool.shift());
+          guard++;
+        }
       }
       idx = 0;
     }
@@ -657,14 +681,42 @@
       rng,
       next() {
         if (!useCustom && subject === "matematicas") {
-          return generateMathQuestion(grade, rng, mathTopics);
+          let q = null;
+          for (let tries = 0; tries < 40; tries++) {
+            const cand = generateMathQuestion(grade, rng, mathTopics);
+            const key = cand.prompt.trim().toLowerCase();
+            if (!usedMathPrompts.has(key)) {
+              usedMathPrompts.add(key);
+              if (usedMathPrompts.size > 250) usedMathPrompts.clear();
+              q = cand;
+              break;
+            }
+          }
+          return cleanItem(q || generateMathQuestion(grade, rng, mathTopics));
         }
         if (idx >= pool.length) {
           refillBank();
         }
-        return pool[idx++];
+        const item = pool[idx++];
+        recentPrompts.push(item.prompt.toLowerCase());
+        if (recentPrompts.length > 5) recentPrompts.shift();
+        return item;
       }
     };
+  }
+
+  function getBankStats() {
+    const stats = {};
+    let total = 0;
+    Object.keys(BANKS).forEach(subj => {
+      stats[subj] = {};
+      Object.keys(BANKS[subj]).forEach(g => {
+        const n = BANKS[subj][g].length;
+        stats[subj][g] = n;
+        total += n;
+      });
+    });
+    return { total, bySubject: stats };
   }
 
   AlAndalus.Curriculum = {
@@ -672,6 +724,7 @@
     SUBJECTS,
     createRng,
     createQuestionDeck,
+    getBankStats,
     loadCustomBank,
     saveCustomBank,
     parseCsvQuestions,

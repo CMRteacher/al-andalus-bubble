@@ -12,7 +12,7 @@
   let selectedGrade = 3;
   let selectedSubject = "matematicas";
   let selectedMode = "solo";
-  let onlineDuration = 60;
+  let onlineDuration = 0; // 0 = ∞ Ilimitado, 60 = 1 min, 120 = 2 min, 180 = 3 min
   let currentLevel = 1;
   let customBank = [];
   let useCustomBank = false;
@@ -63,7 +63,7 @@
     if (params.grade && params.grade >= 1 && params.grade <= 6) selectedGrade = params.grade;
     if (params.subject && Curriculum.SUBJECTS.some(s => s.id === params.subject)) selectedSubject = params.subject;
     if (params.mode && ["solo", "duo", "online"].includes(params.mode)) selectedMode = params.mode;
-    if (params.time && [60, 90, 120].includes(params.time)) onlineDuration = params.time;
+    if (params.time !== null && params.time !== undefined && [0, 60, 120, 180].includes(params.time)) onlineDuration = params.time;
     if (params.room) roomCodeInput.value = Ranking.normalizeRoom(params.room);
 
     renderGradeButtons();
@@ -122,6 +122,13 @@
   function updateModeUI() {
     document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active-mode", b.dataset.mode === selectedMode));
     $("onlineLobbyPanel").classList.toggle("hidden", selectedMode !== "online");
+  }
+
+  function formatTime(sec) {
+    if (!sec || sec <= 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m > 0 ? `${m}:${String(s).padStart(2, "0")}` : `${s}s`;
   }
 
   function updateTimeUI() {
@@ -855,7 +862,8 @@
 
     const isOnline = selectedMode === "online";
     const isSolo = selectedMode === "solo";
-    $("onlineTimerBox").classList.toggle("hidden", !isOnline);
+    const hasTimer = onlineDuration > 0;
+    $("onlineTimerBox").classList.toggle("hidden", !hasTimer);
     $("soloProgressWrap").classList.toggle("hidden", isOnline);
     // El dictado está disponible en Individual y Online; en Dúo PDI no existe esta pantalla
     $("dictationToggleBtn").classList.remove("hidden");
@@ -902,19 +910,21 @@
         onFeedback: (msg, tone) => showBanner($("feedbackBanner"), "solo", msg, tone),
         onMascotReaction: (mood, msg) => showMascotReaction($("mascotToast"), $("mascotImg"), $("mascotSpeech"), "solo", mood, msg),
         onBonusTime: (sec) => {
-          remainingSeconds += sec;
-          $("hudTimer").textContent = `${remainingSeconds}s`;
+          if (onlineDuration > 0) {
+            remainingSeconds += sec;
+            $("hudTimer").textContent = formatTime(remainingSeconds);
+          }
         },
         onLevelComplete: (st) => handleSoloEnd(true, st),
         onGameOver: (st) => handleSoloEnd(false, st)
       });
 
-      if (isOnline) {
+      if (hasTimer) {
         remainingSeconds = onlineDuration;
-        $("hudTimer").textContent = `${remainingSeconds}s`;
+        $("hudTimer").textContent = formatTime(remainingSeconds);
         timerInterval = setInterval(() => {
           remainingSeconds--;
-          $("hudTimer").textContent = `${Math.max(0, remainingSeconds)}s`;
+          $("hudTimer").textContent = formatTime(Math.max(0, remainingSeconds));
           if (remainingSeconds <= 0) {
             clearInterval(timerInterval);
             timerInterval = null;
@@ -1047,8 +1057,9 @@
     duoScreen.classList.remove("hidden");
 
     const duoGoal = 12;
-    remainingSeconds = 90;
-    $("duoTimer").textContent = remainingSeconds;
+    const duoHasTimer = onlineDuration > 0;
+    remainingSeconds = onlineDuration;
+    $("duoTimer").textContent = duoHasTimer ? formatTime(remainingSeconds) : "∞";
     $("duoTopName1").textContent = duoPlayerNames[0];
     $("duoTopName2").textContent = duoPlayerNames[1];
     $("duoHeaderName1").textContent = duoPlayerNames[0];
@@ -1082,11 +1093,13 @@
           onLevelComplete: () => finishDuoGame(idx)
         });
       }
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        $("duoTimer").textContent = Math.max(0, remainingSeconds);
-        if (remainingSeconds <= 0) finishDuoGame(null);
-      }, 1000);
+      if (duoHasTimer) {
+        timerInterval = setInterval(() => {
+          remainingSeconds--;
+          $("duoTimer").textContent = formatTime(Math.max(0, remainingSeconds));
+          if (remainingSeconds <= 0) finishDuoGame(null);
+        }, 1000);
+      }
     });
   }
 

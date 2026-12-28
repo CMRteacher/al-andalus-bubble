@@ -78,16 +78,19 @@
           </button>
         </div>
 
-        <!-- Panel extra compacto para Online Reto -->
-        <div id="onlineLobbyPanel" class="online-lobby hidden">
-          <div>
-            <div class="lobby-label">Cuenta regresiva</div>
-            <div class="time-opts">
-              <button data-time="60" class="time-opt btn-3d active">60s</button>
-              <button data-time="90" class="time-opt btn-3d">90s</button>
-              <button data-time="120" class="time-opt btn-3d">120s</button>
-            </div>
+        <!-- Selector de tiempo regresivo para todos los modos -->
+        <div class="global-timer-row">
+          <span class="global-timer-label">⏱️ Tiempo:</span>
+          <div class="time-opts global-time-opts">
+            <button data-time="60" class="time-opt btn-3d">1 min</button>
+            <button data-time="120" class="time-opt btn-3d">2 min</button>
+            <button data-time="180" class="time-opt btn-3d">3 min</button>
+            <button data-time="0" class="time-opt btn-3d active">∞ Ilimitado</button>
           </div>
+        </div>
+
+        <!-- Panel extra compacto para Online Reto -->
+        <div id="onlineLobbyPanel" class="online-lobby hidden" style="grid-template-columns:1fr 1fr;">
           <div>
             <div class="lobby-label">Código de sala</div>
             <div class="room-row">
@@ -96,8 +99,8 @@
             </div>
           </div>
           <div>
-            <div id="copyRoomFeedback" style="font-size:0.74rem;font-weight:800;color:#007A33;min-height:18px;">Racha ×3 = +5s extra ⏱️</div>
-            <button id="openRankingBtn" class="btn-3d" style="margin-top:0.25rem;padding:0.35rem 0.75rem;border-radius:0.75rem;border-color:#D4A017;font-size:0.78rem;color:#007A33;">🏆 Ver Ranking</button>
+            <div id="copyRoomFeedback" style="font-size:0.74rem;font-weight:800;color:#1E6B38;min-height:18px;">Racha ×3 = +5s extra ⏱️</div>
+            <button id="openRankingBtn" class="btn-3d" style="margin-top:0.25rem;padding:0.35rem 0.75rem;border-radius:0.75rem;border-color:#D48E15;font-size:0.78rem;color:#1E6B38;">🏆 Ver Ranking</button>
           </div>
         </div>
       </div>
@@ -242,7 +245,7 @@
       <button id="duoBackBtn" class="btn-3d btn-soft topbar-btn">🏠 Menú</button>
       <div class="duo-scores">
         <span style="color:#7BF0A4;">🟢 <span id="duoTopName1">J1</span>: <span id="duoScore1">0</span></span>
-        <div class="duo-timer-pill">⏱️ <span id="duoTimer">90</span>s</div>
+        <div class="duo-timer-pill">⏱️ <span id="duoTimer">∞</span></div>
         <span style="color:#FFB68A;">🟠 <span id="duoTopName2">J2</span>: <span id="duoScore2">0</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:0.4rem;">
