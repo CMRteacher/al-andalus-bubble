@@ -89,13 +89,17 @@
           </div>
         </div>
 
-        <!-- Panel extra compacto para Online Reto -->
-        <div id="onlineLobbyPanel" class="online-lobby hidden" style="grid-template-columns:1fr 1fr;">
+        <!-- Panel extra compacto para Online Reto (sala abierta por nivel, sin códigos) -->
+        <div id="onlineLobbyPanel" class="online-lobby hidden" style="grid-template-columns:1.35fr 0.65fr;">
           <div>
-            <div class="lobby-label">Código de sala</div>
-            <div class="room-row">
-              <input id="roomCodeInput" class="room-input" type="text" maxlength="6" value="AND3A" aria-label="Código de sala" />
-              <button id="copyRoomLinkBtn" class="btn-3d" title="Copiar enlace de sala" style="padding:0.35rem 0.6rem;border-radius:0.7rem;border-color:#D4A017;">📋</button>
+            <div class="lobby-label">🌐 Sala abierta · Elige tu nivel</div>
+            <div id="onlineLevelButtons" class="online-level-opts" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.35rem;">
+              <button data-online-level="1" class="online-lvl-btn time-opt btn-3d">1º</button>
+              <button data-online-level="2" class="online-lvl-btn time-opt btn-3d">2º</button>
+              <button data-online-level="3" class="online-lvl-btn time-opt btn-3d active">3º</button>
+              <button data-online-level="4" class="online-lvl-btn time-opt btn-3d">4º</button>
+              <button data-online-level="5" class="online-lvl-btn time-opt btn-3d">5º</button>
+              <button data-online-level="6" class="online-lvl-btn time-opt btn-3d">6º</button>
             </div>
           </div>
           <div>
@@ -389,10 +393,10 @@
         <h2 class="modal-title" style="margin:0;font-size:1.4rem;">🏆 Ranking de Sala</h2>
         <button id="closeRankingBtn" class="btn-3d btn-soft icon-pill-btn">✕</button>
       </div>
-      <p id="rankingMeta" class="modal-sub" style="margin-bottom:0.4rem;">Sala AND3A · 3º Primaria</p>
+      <p id="rankingMeta" class="modal-sub" style="margin-bottom:0.4rem;">Sala abierta · 3º Primaria</p>
       <div id="rankingList" class="ranking-list"></div>
       <div class="modal-actions">
-        <button id="clearRankingBtn" class="btn-3d btn-soft" style="font-size:0.82rem;padding:0.5rem;">🗑️ Borrar ranking de esta sala</button>
+        <button id="clearRankingBtn" class="btn-3d btn-soft" style="font-size:0.82rem;padding:0.5rem;">🗑️ Borrar ranking de este nivel</button>
       </div>
     </div>
   </div>
@@ -407,7 +411,7 @@
         <p style="margin:0.35rem 0;"><strong>2. Apunta y dispara</strong> arrastrando con el dedo o ratón (¡puedes rebotar en las paredes laterales!).</p>
         <p style="margin:0.35rem 0;"><strong>3. ¡Combos y avalanchas!</strong> Al acertar, explotan la pompa y sus vecinas del mismo color, y todo lo que quede colgando cae en avalancha para darte puntos extra.</p>
         <p style="margin:0.35rem 0;"><strong>4. Comodines:</strong> 📌 <em>Pincho</em> (1 pompa), 💣 <em>Bomba</em> (zona) y ⚡ <em>Rayo</em> (fila entera). ¡Cada 5 aciertos seguidos ganas un comodín!</p>
-        <p style="margin:0.35rem 0;"><strong>5. Dúo PDI y Online Reto:</strong> En Dúo pueden jugar dos personas a la vez en pantalla táctil. En Online Reto, usa el mismo código de sala en clase y suma +5s por cada racha ×3.</p>
+        <p style="margin:0.35rem 0;"><strong>5. Dúo PDI y Online Reto:</strong> En Dúo pueden jugar dos personas a la vez en pantalla táctil. En Online Reto, entra en la sala abierta sin códigos, elige tu nivel (1º–6º) y suma +5s por cada racha ×3.</p>
         <p style="margin:0.55rem 0 0;font-size:0.75rem;color:#52685B;">🎵 Música: <em>"Sardana"</em> por Kevin MacLeod (incompetech.com) — Licencia Creative Commons BY 4.0.</p>
         <p style="margin:0.35rem 0 0;font-size:0.78rem;font-weight:800;color:#007A33;">✨ Creado por <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" style="color:#007A33;">profeperdIA by Cris Méndez (@profeperdia)</a></p>
       </div>
