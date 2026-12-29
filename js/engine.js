@@ -715,11 +715,9 @@
         AlAndalus.Audio.playBonusTime();
         if (this.opts.mode === "online") {
           this.opts.onBonusTime(10);
-          this.opts.onFeedback("🎁 ¡Cofre Andaluz! +250 pts y +10s ⏱️", "good");
-          this.opts.onMascotReaction("happy", "¡Tesoro encontrado! +250 pts y +10s 🎁");
+          this.opts.onMascotReaction("happy", "¡Cofre Andaluz! +250 pts y +10s 🎁");
         } else {
-          this.opts.onFeedback("🎁 ¡Cofre Andaluz! +250 puntos extra", "good");
-          this.opts.onMascotReaction("happy", "¡Menudo tesoro andaluz! +250 pts 🎁");
+          this.opts.onMascotReaction("happy", "¡Cofre Andaluz! +250 puntos extra 🎁");
         }
         this._afterNonHit();
         return;
@@ -867,17 +865,15 @@
       const cheers = ["¡Olé, qué puntería!", "¡Brillante, sigue así!", "¡De matrícula de honor!", "¡Eres un/a crack!", "¡Fabuloso, genial!"];
       const cheerMsg = cheers[this.hits % cheers.length];
 
-      // Comodín de regalo cada 3 aciertos seguidos
+      // Comodín de regalo cada 3 aciertos seguidos (solo reacciona el Lince, sin mensajes duplicados)
       if (this.streak > 0 && this.streak % 3 === 0) {
         const kinds = ["dart", "bomb", "ray"];
         const prize = kinds[Math.floor(this.rng() * kinds.length)];
         this.powerups[prize]++;
         const names = { dart: "📌 Pincho", bomb: "💣 Bomba", ray: "⚡ Rayo" };
         const msg = `¡Racha ×${this.streak}! Ganas +1 ${names[prize]}`;
-        this.opts.onFeedback(msg, "good");
         this.opts.onMascotReaction("happy", msg);
       } else {
-        this.opts.onFeedback(cheerMsg, "good");
         this.opts.onMascotReaction("happy", cheerMsg);
       }
 
@@ -1014,8 +1010,7 @@
       this.profeThrow = 1;
       this.helpBombs.push({ sx: hand.x, sy: hand.y, tx: tp.x, ty: tp.y, r: tr, c: tc, t: 0, dur: 0.95, spin: 0 });
       if (AlAndalus.Audio.playThrow) AlAndalus.Audio.playThrow();
-      this.opts.onFeedback("🧑‍🏫 ¡La profe te lanza una bomba de ayuda!", "good");
-      this.opts.onMascotReaction("encourage", "¡Tranquilo/a! La profe te echa una mano 💣");
+      this.opts.onMascotReaction("encourage", "¡Ánimo! Te echo una mano con esta bomba 💣");
     }
 
     _explodeHelpBomb(hb) {
