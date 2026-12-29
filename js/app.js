@@ -50,7 +50,8 @@
   const startScreen = $("startScreen");
   const gameScreen = $("gameScreen");
   const duoScreen = $("duoScreen");
-  const roomCodeInput = $("roomCodeInput");
+  const getOnlineRoomKey = () => `NIVEL${selectedGrade}`;
+  const getOnlineRoomLabel = () => `${selectedGrade}º Primaria`;
   const playerNameInput = $("playerNameInput");
 
   /* ==================== INICIO ==================== */
@@ -64,12 +65,11 @@
     if (params.subject && Curriculum.SUBJECTS.some(s => s.id === params.subject)) selectedSubject = params.subject;
     if (params.mode && ["solo", "duo", "online"].includes(params.mode)) selectedMode = params.mode;
     if (params.time !== null && params.time !== undefined && [0, 60, 120, 180].includes(params.time)) onlineDuration = params.time;
-    if (params.room) roomCodeInput.value = Ranking.normalizeRoom(params.room);
-
     renderGradeButtons();
     renderSubjectButtons();
     updateModeUI();
     updateTimeUI();
+    updateOnlineLevelUI();
     bindMenuEvents();
     bindGameEvents();
     bindEditorEvents();
@@ -94,6 +94,12 @@
     }
   }
 
+  function updateOnlineLevelUI() {
+    document.querySelectorAll(".online-lvl-btn").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.onlineLevel) === selectedGrade);
+    });
+  }
+
   function renderGradeButtons() {
     const wrap = $("gradeButtons");
     wrap.innerHTML = "";
@@ -101,7 +107,7 @@
       const btn = document.createElement("button");
       btn.className = `grade-btn btn-3d ${g.id === selectedGrade ? "active" : ""}`;
       btn.innerHTML = `<span class="g-num">${g.num}</span><span class="g-lbl">${g.label}</span>`;
-      btn.onclick = () => { Audio.unlock(); Audio.playClick(); selectedGrade = g.id; renderGradeButtons(); };
+      btn.onclick = () => { Audio.unlock(); Audio.playClick(); selectedGrade = g.id; renderGradeButtons(); updateOnlineLevelUI(); };
       wrap.appendChild(btn);
     });
   }
@@ -143,21 +149,19 @@
       btn.onclick = () => { Audio.unlock(); Audio.playClick(); onlineDuration = Number(btn.dataset.time); updateTimeUI(); };
     });
 
-    $("copyRoomLinkBtn").onclick = () => {
-      Audio.playClick();
-      const fb = $("copyRoomFeedback");
-      const url = Ranking.buildShareUrl({ room: roomCodeInput.value, grade: selectedGrade, subject: selectedSubject, time: onlineDuration });
-      const done = (msg) => { fb.textContent = msg; setTimeout(() => { fb.textContent = "Racha ×3 = +5s extra ⏱️"; }, 2400); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => done("✅ Enlace de sala copiado")).catch(() => done(`Sala: ${Ranking.normalizeRoom(roomCodeInput.value)}`));
-      } else {
-        done(`Sala: ${Ranking.normalizeRoom(roomCodeInput.value)}`);
-      }
-    };
+    document.querySelectorAll(".online-lvl-btn").forEach(btn => {
+      btn.onclick = () => {
+        Audio.unlock();
+        Audio.playClick();
+        selectedGrade = Number(btn.dataset.onlineLevel);
+        renderGradeButtons();
+        updateOnlineLevelUI();
+      };
+    });
 
     $("openRankingBtn").onclick = () => { Audio.playClick(); openRankingModal(); };
     $("closeRankingBtn").onclick = () => { Audio.playClick(); $("rankingModal").classList.add("hidden"); };
-    $("clearRankingBtn").onclick = () => { Audio.playClick(); Ranking.clearRoom(roomCodeInput.value); openRankingModal(); };
+    $("clearRankingBtn").onclick = () => { Audio.playClick(); Ranking.clearRoom(getOnlineRoomKey()); openRankingModal(); };
     $("helpBtn").onclick = () => { Audio.playClick(); $("helpModal").classList.remove("hidden"); };
     $("closeHelpBtn").onclick = () => { Audio.playClick(); $("helpModal").classList.add("hidden"); };
 
@@ -871,16 +875,14 @@
 
     const province = Passport.getProvinceForLevel(currentLevel);
     if (isOnline) {
-      const room = Ranking.normalizeRoom(roomCodeInput.value);
-      roomCodeInput.value = room;
-      $("hudLevel").textContent = `Sala ${room}`;
+      $("hudLevel").textContent = `🌐 ${getOnlineRoomLabel()}`;
     } else {
       $("hudLevel").textContent = `${province.icon} ${province.name} (Nv.${currentLevel})`;
     }
 
     const goalHits = 8 + currentLevel * 2;
     const seed = isOnline
-      ? `${Ranking.normalizeRoom(roomCodeInput.value)}-${selectedGrade}-${selectedSubject}`
+      ? `${getOnlineRoomKey()}-${selectedSubject}`
       : `${Date.now()}-${currentLevel}`;
 
     requestAnimationFrame(() => {
@@ -992,7 +994,7 @@
     });
 
     if (isOnline) {
-      Ranking.addScore(roomCodeInput.value, {
+      Ranking.addScore(getOnlineRoomKey(), {
         name: playerNameInput.value.trim() || "Explorador/a",
         score: st.score,
         accuracy: st.accuracy,
@@ -1007,7 +1009,7 @@
       ? "¡Tiempo terminado!"
       : (won ? `¡${unlockInfo.province.icon} ${unlockInfo.province.name} superada!` : "¡Casi lo consigues!");
     $("endSubtitle").textContent = isOnline
-      ? `Puntuación guardada en la sala ${Ranking.normalizeRoom(roomCodeInput.value)}`
+      ? `Puntuación guardada en la sala abierta de ${getOnlineRoomLabel()}`
       : (won
         ? (unlockInfo.isNew
           ? `¡Nuevo sello desbloqueado en tu Pasaporte Andaluz (${unlockInfo.totalUnlocked}/8)!`
@@ -1228,12 +1230,13 @@
   }
 
   function openRankingModal() {
-    const room = Ranking.normalizeRoom(roomCodeInput.value);
+    const room = getOnlineRoomKey();
+    const label = getOnlineRoomLabel();
     const list = Ranking.getRoomScores(room);
-    $("rankingMeta").textContent = `Sala ${room} · Mejores puntuaciones guardadas`;
+    $("rankingMeta").textContent = `Sala abierta · ${label} · Mejores puntuaciones`;
     const container = $("rankingList");
     if (!list.length) {
-      container.innerHTML = `<div style="padding:1.25rem;text-align:center;color:#574E42;font-weight:700;">Aún no hay puntuaciones en la sala <strong>${escapeHtml(room)}</strong>.<br/>¡Juega una partida en Online Reto para estrenar el podio!</div>`;
+      container.innerHTML = `<div style="padding:1.25rem;text-align:center;color:#574E42;font-weight:700;">Aún no hay puntuaciones en la sala abierta de <strong>${escapeHtml(label)}</strong>.<br/>¡Juega una partida en Online Reto para estrenar el podio!</div>`;
     } else {
       const medals = ["🥇", "🥈", "🥉"];
       container.innerHTML = list.map((item, idx) => {
