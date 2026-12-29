@@ -120,6 +120,17 @@
         📚 Banco propio del docente activo (<span id="customBankCount">0</span> preguntas)
       </div>
       <div class="credits-footer">
+        <div class="stats-bar" aria-label="Estadísticas reales del juego">
+          <span class="stat-pill" title="Visitas reales acumuladas">
+            👁️ Visitas: <strong id="statVisitsCount">—</strong>
+          </span>
+          <span class="stat-pill" title="Descargas reales para jugar offline">
+            📦 Descargas: <strong id="statDownloadsCount">—</strong>
+          </span>
+          <button id="downloadOfflineBtn" class="stat-download-btn" type="button" title="Descargar el juego completo (ZIP) para jugar sin internet">
+            <span>⬇️</span><span>Descargar offline</span>
+          </button>
+        </div>
         <div class="credits-line">
           ✨ Creado por
           <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" class="creator-link">
@@ -530,6 +541,7 @@
   <script defer src="js/curriculum.js"></script>
   <script defer src="js/audio.js"></script>
   <script defer src="js/ranking.js"></script>
+  <script defer src="js/stats.js"></script>
   <script defer src="js/passport.js"></script>
   <script defer src="js/classroom.js"></script>
   <script defer src="js/engine.js"></script>

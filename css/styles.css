@@ -2026,3 +2026,67 @@ body.show-pad .control-pad {
   font-size: 0.78rem;
   border-radius: 0.75rem;
 }
+
+/* ==================== CONTADORES REALES: VISITAS Y DESCARGAS OFFLINE ==================== */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 0.15rem;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  height: 28px;
+  padding: 0 0.68rem;
+  border-radius: 999px;
+  background: rgba(252, 247, 235, 0.92);
+  border: 1.5px solid #CBBBA0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #183052;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 0 rgba(24, 48, 82, 0.14);
+}
+
+.stat-pill strong {
+  color: #1E6B38;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+}
+
+.stat-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  height: 28px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid #104521;
+  background: linear-gradient(180deg, #2D8A4E 0%, #1E6B38 100%);
+  color: #FCF7EB;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #104521;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.stat-download-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.stat-download-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.stat-download-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
