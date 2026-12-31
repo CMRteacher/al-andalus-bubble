@@ -971,10 +971,14 @@
 
     const isOnline = selectedMode === "online";
     let unlockInfo = null;
-    if (won || isTimeUp) {
+    if ((won && !isTimeUp) || (isOnline && isTimeUp)) {
       Audio.playWin();
-      unlockInfo = Passport.unlockProvinceByLevel(currentLevel);
-      syncPassportBadge();
+      if (!isOnline) {
+        unlockInfo = Passport.unlockProvinceByLevel(currentLevel);
+        syncPassportBadge();
+      }
+    } else if (isTimeUp) {
+      Audio.playGameOver();
     } else {
       Audio.playGameOver();
     }
@@ -1004,17 +1008,19 @@
       });
     }
 
-    $("endEmoji").textContent = isOnline ? "⏱️" : (won ? "🏆" : "💪");
-    $("endTitle").textContent = isOnline
+    $("endEmoji").textContent = (isOnline || isTimeUp) ? "⏱️" : (won ? "🏆" : "💪");
+    $("endTitle").textContent = (isOnline || isTimeUp)
       ? "¡Tiempo terminado!"
-      : (won ? `¡${unlockInfo.province.icon} ${unlockInfo.province.name} superada!` : "¡Casi lo consigues!");
+      : (won && unlockInfo ? `¡${unlockInfo.province.icon} ${unlockInfo.province.name} superada!` : "¡Casi lo consigues!");
     $("endSubtitle").textContent = isOnline
       ? `Puntuación guardada en la sala abierta de ${getOnlineRoomLabel()}`
-      : (won
-        ? (unlockInfo.isNew
-          ? `¡Nuevo sello desbloqueado en tu Pasaporte Andaluz (${unlockInfo.totalUnlocked}/8)!`
-          : `¡Excelente recorrido por ${unlockInfo.province.monument}!`)
-        : "Las pompas llegaron a la línea. ¡Inténtalo de nuevo!");
+      : isTimeUp
+        ? `Conseguiste ${st.hits} de ${st.goalHits} aciertos antes de agotarse el reloj.`
+        : (won && unlockInfo
+          ? (unlockInfo.isNew
+            ? `¡Nuevo sello desbloqueado en tu Pasaporte Andaluz (${unlockInfo.totalUnlocked}/8)!`
+            : `¡Excelente recorrido por ${unlockInfo.province.monument}!`)
+          : "Las pompas llegaron a la línea. ¡Inténtalo de nuevo!");
 
     $("endScore").textContent = st.score;
     $("endAccuracy").textContent = `${st.accuracy}%`;
@@ -1033,7 +1039,7 @@
     if (isOnline) {
       primBtn.textContent = "🔄 Repetir Reto";
       rankBtn.classList.remove("hidden");
-    } else if (won) {
+    } else if (won && !isTimeUp) {
       primBtn.textContent = `➡ Nivel ${currentLevel + 1}`;
       rankBtn.classList.add("hidden");
     } else {
@@ -1042,7 +1048,7 @@
     }
     primBtn.onclick = () => {
       Audio.playClick();
-      if (!isOnline && won) currentLevel++;
+      if (!isOnline && won && !isTimeUp) currentLevel++;
       startSoloOrOnlineGame();
     };
 
@@ -1204,24 +1210,111 @@
     $("guideToggleBtn").onclick = toggleAimGuide;
     $("duoGuideBtn").onclick = toggleAimGuide;
 
-    document.querySelectorAll(".fs-toggle-btn").forEach(btn => {
-      btn.onclick = () => {
-        Audio.playClick();
-        if (!document.fullscreenElement) {
-          const el = document.documentElement;
-          if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        } else if (document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        } else if (document.webkitExitFullscreen) {
-          document.webkitExitFullscreen();
+    const getFsElement = () =>
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement ||
+      null;
+
+    const isFsActive = () => !!getFsElement() || document.body.classList.contains("pseudo-fullscreen");
+
+    const syncFsButtons = () => {
+      const active = isFsActive();
+      document.querySelectorAll(".fs-toggle-btn").forEach(b => {
+        b.textContent = active ? "✕" : "⛶";
+        b.title = active ? "Salir de pantalla completa (Esc)" : "Pantalla completa (PDI / Móvil)";
+        b.classList.toggle("fs-active", active);
+      });
+    };
+
+    const enterPseudoFs = () => {
+      document.body.classList.add("pseudo-fullscreen");
+      syncFsButtons();
+      setTimeout(handleResize, 80);
+    };
+
+    const exitPseudoFs = () => {
+      document.body.classList.remove("pseudo-fullscreen");
+      syncFsButtons();
+      setTimeout(handleResize, 80);
+    };
+
+    let fsFallbackTimer = null;
+
+    const toggleFullscreen = () => {
+      Audio.playClick();
+      clearTimeout(fsFallbackTimer);
+      if (isFsActive()) {
+        const fsEl = getFsElement();
+        if (fsEl) {
+          try {
+            const ex = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+            if (ex) {
+              const r = ex.call(document);
+              if (r && typeof r.catch === "function") r.catch(() => {});
+            }
+          } catch (_) {}
         }
-      };
+        exitPseudoFs();
+        return;
+      }
+
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+      if (req && document.fullscreenEnabled !== false) {
+        try {
+          const res = req.call(el);
+          if (res && typeof res.then === "function") {
+            res.then(() => {
+              clearTimeout(fsFallbackTimer);
+              if (!getFsElement()) enterPseudoFs();
+              else { syncFsButtons(); handleResize(); }
+            }).catch(() => {
+              clearTimeout(fsFallbackTimer);
+              enterPseudoFs();
+            });
+          }
+          // Seguro por si el navegador/iframe deja la promesa colgada o ignora silenciosamente
+          fsFallbackTimer = setTimeout(() => {
+            if (!getFsElement()) enterPseudoFs();
+            else { syncFsButtons(); handleResize(); }
+          }, 180);
+          return;
+        } catch (_) {
+          // Si falla la API nativa, entra al modo inmersivo CSS inmediatamente
+        }
+      }
+      enterPseudoFs();
+    };
+
+    document.querySelectorAll(".fs-toggle-btn").forEach(btn => {
+      btn.onclick = toggleFullscreen;
+    });
+
+    ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach(ev => {
+      document.addEventListener(ev, () => {
+        if (!getFsElement()) document.body.classList.remove("pseudo-fullscreen");
+        syncFsButtons();
+        setTimeout(handleResize, 120);
+      });
+    });
+
+    global.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        // Primero cierra modales abiertos; si no, sale de pseudo-fullscreen
+        const openModal = document.querySelector(".modal-backdrop:not(.hidden)");
+        if (openModal) {
+          openModal.classList.add("hidden");
+        } else if (document.body.classList.contains("pseudo-fullscreen")) {
+          exitPseudoFs();
+        }
+      }
     });
 
     global.addEventListener("resize", handleResize);
     global.addEventListener("orientationchange", () => setTimeout(handleResize, 220));
-    document.addEventListener("fullscreenchange", () => setTimeout(handleResize, 120));
+    syncFsButtons();
   }
 
   function handleResize() {
