@@ -1815,7 +1815,7 @@
     }
 
     getStats() {
-      const accuracy = this.shots > 0 ? Math.min(100, Math.round((this.hits / this.shots) * 100)) : 100;
+      const accuracy = this.shots > 0 ? Math.min(100, Math.round((this.hits / this.shots) * 100)) : 0;
       return {
         score: this.score,
         hits: this.hits,
