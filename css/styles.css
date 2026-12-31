@@ -129,7 +129,7 @@ html, body {
   width: 100%;
   height: 100dvh;
   overflow-y: auto;
-  padding: 0.5rem 0.9rem 4.8rem;
+  padding: 0.45rem 0.9rem 6.8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2091,4 +2091,31 @@ body.show-pad .control-pad {
 .stat-download-btn:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+/* ==================== PANTALLA COMPLETA (NATIVA + FALLBACK CSS) ==================== */
+.fs-toggle-btn.fs-active {
+  background: #D48E15 !important;
+  color: #FFFFFF !important;
+  border-color: #7D4E03 !important;
+  box-shadow: 0 2px 0 #7D4E03 !important;
+}
+
+body.pseudo-fullscreen {
+  overflow: hidden !important;
+}
+
+body.pseudo-fullscreen #startScreen,
+body.pseudo-fullscreen #gameScreen,
+body.pseudo-fullscreen #duoScreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 900 !important;
+  margin: 0 !important;
+}
+
+body.pseudo-fullscreen .modal-backdrop {
+  z-index: 950 !important;
 }
