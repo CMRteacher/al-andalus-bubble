@@ -856,6 +856,7 @@
   function startSoloOrOnlineGame() {
     cleanupEngines();
     const token = ++startToken;
+    Audio.setInGame(true);
     startScreen.classList.add("hidden");
     duoScreen.classList.add("hidden");
     $("endModal").classList.add("hidden");
@@ -899,8 +900,8 @@
         mathTopics: selectedMathTopics,
         showGuide: showAimGuide,
         province,
-        profeSprites,
-        profeHelp: isSolo,
+        profeSprites: null, // Avatar solo en portada para no molestar durante la partida
+        profeHelp: false,
         accentColor: "#1E6B38",
         onPromptChange: (q) => {
           $("promptTag").textContent = q.tag || "Reto";
@@ -1059,6 +1060,7 @@
   function startDuoGame() {
     cleanupEngines();
     const token = ++startToken;
+    Audio.setInGame(true);
     startScreen.classList.add("hidden");
     gameScreen.classList.add("hidden");
     $("duoWinModal").classList.add("hidden");
@@ -1363,6 +1365,7 @@
 
   function goToMenu() {
     Audio.playClick();
+    Audio.setInGame(false);
     cleanupEngines();
     gameScreen.classList.add("hidden");
     duoScreen.classList.add("hidden");
