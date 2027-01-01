@@ -856,7 +856,7 @@
   function startSoloOrOnlineGame() {
     cleanupEngines();
     const token = ++startToken;
-    Audio.setInGame(true);
+    if (Audio.setInGame) Audio.setInGame(true);
     startScreen.classList.add("hidden");
     duoScreen.classList.add("hidden");
     $("endModal").classList.add("hidden");
@@ -1060,7 +1060,7 @@
   function startDuoGame() {
     cleanupEngines();
     const token = ++startToken;
-    Audio.setInGame(true);
+    if (Audio.setInGame) Audio.setInGame(true);
     startScreen.classList.add("hidden");
     gameScreen.classList.add("hidden");
     $("duoWinModal").classList.add("hidden");
@@ -1365,7 +1365,7 @@
 
   function goToMenu() {
     Audio.playClick();
-    Audio.setInGame(false);
+    if (Audio.setInGame) Audio.setInGame(false);
     cleanupEngines();
     gameScreen.classList.add("hidden");
     duoScreen.classList.add("hidden");
